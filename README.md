@@ -5,8 +5,6 @@
   Give a command its own little Linux, no root needed!
 </p>
 
-<p align="center"><b>English</b> · <a href="README.zh-TW.md">繁體中文</a></p>
-
 <p align="center">
   <img src="https://img.shields.io/badge/C11-00599c?logo=c&logoColor=white" alt="C11">
   <img src="https://img.shields.io/badge/Linux-5.11%2B-fcc624?logo=linux&logoColor=black" alt="Linux 5.11+">
@@ -52,7 +50,7 @@ sequenceDiagram
     H->>C: clone() into new user, mount, PID, IPC, network and UTS namespaces
     Note over C: waits on the socket
     H->>H: write UID/GID maps with newuidmap and newgidmap
-    H->>H: move C into its own cgroup (if delegated)
+    H->>H: move the container into its own cgroup (if delegated)
     H->>H: start slirp4netns (if installed)
     H->>C: ready
     C->>C: new cgroup namespace, hostname, loopback up
