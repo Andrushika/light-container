@@ -41,25 +41,11 @@ make
 
 ## How a container starts
 
-light-container and the container process talk over a socket pair. The container waits until its ID maps, cgroup and network are in place, so nothing inside it ever runs unconfined. Switching to the `-u` UID comes last, because the two steps before it still need capabilities.
+light-container and the container process talk over a socket pair. The container waits until its ID maps, cgroup and network are ready, so nothing in it runs unconfined. Switching to the `-u` UID comes last because the steps before it still need capabilities.
 
-```mermaid
-sequenceDiagram
-    participant H as light-container
-    participant C as container process
-    H->>C: clone() into new user, mount, PID, IPC, network and UTS namespaces
-    Note over C: waits on the socket
-    H->>H: write UID/GID maps with newuidmap and newgidmap
-    H->>H: move the container into its own cgroup (if delegated)
-    H->>H: start slirp4netns (if installed)
-    H->>C: ready
-    C->>C: new cgroup namespace, hostname, loopback up
-    C->>C: overlay rootfs, /proc, minimal /dev, pivot_root
-    C->>C: drop capabilities, load the seccomp filter
-    C->>C: switch to the -u UID
-    C->>C: exec the command
-    C-->>H: exit status
-```
+<p align="center">
+  <img src="docs/images/startup.png" width="460" alt="How a container starts: light-container clones the container, writes its UID/GID maps, sets up its cgroup and network, then signals ready; the container sets up its namespaces and rootfs, drops capabilities, switches UID and runs the command">
+</p>
 
 ## Requirements
 
